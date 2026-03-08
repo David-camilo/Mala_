@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Untuk Mala 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(#f6f2ee,#e9dfd6);
+font-family:'Quicksand',sans-serif;
+overflow:hidden;
+}
+
+/* PETALOS */
+
+.petals span{
+position:fixed;
+top:-10px;
+font-size:20px;
+animation:fall linear infinite;
+opacity:.8;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10px) rotate(0deg)}
+100%{transform:translateY(110vh) rotate(360deg)}
+}
+
+.petals span:nth-child(1){left:5%;animation-duration:8s}
+.petals span:nth-child(2){left:15%;animation-duration:10s}
+.petals span:nth-child(3){left:30%;animation-duration:9s}
+.petals span:nth-child(4){left:45%;animation-duration:11s}
+.petals span:nth-child(5){left:60%;animation-duration:7s}
+.petals span:nth-child(6){left:75%;animation-duration:12s}
+.petals span:nth-child(7){left:85%;animation-duration:9s}
+
+/* LIBRO */
+
+.book{
+width:90%;
+max-width:420px;
+height:520px;
+background:#fffaf4;
+border-radius:12px;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+padding:40px 30px;
+box-sizing:border-box;
+position:relative;
+overflow:hidden;
+}
+
+.page{
+position:absolute;
+top:40px;
+left:30px;
+right:30px;
+bottom:80px;
+opacity:0;
+transform:translateX(50px);
+transition:all .6s ease-in-out;
+text-align:center;
+}
+
+.page.active{
+opacity:1;
+transform:translateX(0);
+}
+
+.page h2{
+font-family:'Playfair Display',serif;
+color:#7a5c47;
+margin-bottom:20px;
+}
+
+.page p{
+font-size:1.1em;
+line-height:1.6;
+color:#4a3b30;
+}
+
+.controls{
+position:absolute;
+bottom:25px;
+left:0;
+right:0;
+display:flex;
+justify-content:space-between;
+padding:0 30px;
+}
+
+button{
+background:none;
+border:none;
+font-size:1em;
+color:#7a5c47;
+cursor:pointer;
+font-weight:600;
+}
+
+button:disabled{
+opacity:.3;
+cursor:default;
+}
+
+/* PORTADA */
+
+#coverPage{
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+#playButton{
+background:radial-gradient(circle at top left,#ffe0d6,#ffb6b9);
+border:2px solid #7a5c47;
+border-radius:50%;
+width:120px;
+height:120px;
+font-size:1.5em;
+cursor:pointer;
+color:#7a5c47;
+font-weight:600;
+display:flex;
+justify-content:center;
+align-items:center;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.spinning{
+animation:spin 4s linear infinite;
+}
+
+@keyframes spin{
+from{transform:rotate(0deg)}
+to{transform:rotate(360deg)}
+}
+
+.small-img{
+width:130px;
+}
+
+/* CORAZONES */
+
+.hearts{
+position:absolute;
+bottom:0;
+left:0;
+right:0;
+pointer-events:none;
+}
+
+.hearts span{
+position:absolute;
+bottom:-10px;
+font-size:18px;
+animation:float 4s ease-in infinite;
+opacity:.8;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-200px);opacity:0}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="petals">
+<span>🌸</span>
+<span>🌸</span>
+<span>🌸</span>
+<span>🌸</span>
+<span>🌸</span>
+<span>🌸</span>
+<span>🌸</span>
+</div>
+
+<div class="book">
+
+<!-- PORTADA -->
+
+<div class="page active" id="coverPage">
+<h2 style="font-size:2em;">Untuk Mala 🤍</h2>
+<p>Sebuah buku kecil untuk merayakan betapa luar biasanya dirimu</p>
+<button id="playButton">🎵</button>
+<audio id="audio" src="Mala.mp3"></audio>
+</div>
+
+<!-- PAGINA 1 -->
+
+<div class="page">
+<h2>Halo Mala 🤍</h2>
+<p>
+
+Hari ini aku ingin membuat sesuatu yang kecil untukmu.
+
+Hanya untuk mengingatkanmu bahwa kamu adalah orang yang sangat istimewa
+dan aku sangat bersyukur memiliki persahabatanmu.
+
+</p>
+<img src="uno.jpg" class="small-img">
+</div>
+
+<!-- PAGINA 2 -->
+
+<div class="page">
+<h2>Selamat Hari Perempuan</h2>
+
+<p>
+
+Hari ini adalah hari untuk merayakan perempuan-perempuan hebat:
+kuat, berani, dan memiliki hati yang indah.
+
+Dan bagiku, kamu adalah salah satu dari mereka.
+
+</p>
+
+<img src="dos.jpg" class="small-img">
+</div>
+
+<!-- PAGINA 3 -->
+
+<div class="page">
+<h2>Terima kasih atas persahabatanmu</h2>
+
+<p>
+
+Terima kasih atas caramu menjadi dirimu sendiri,
+atas kebaikanmu, dan atas semua momen yang kita bagi.
+
+Persahabatanmu sangat berarti bagiku.
+
+</p>
+
+<img src="tres.jpg" class="small-img">
+</div>
+
+<!-- PAGINA 4 -->
+
+<div class="page">
+
+<h2>Kamu luar biasa</h2>
+
+<p>
+
+Jangan pernah lupa betapa kuat,
+pintar, dan istimewanya dirimu.
+
+Dunia membutuhkan lebih banyak orang seperti kamu.
+
+</p>
+
+<img src="cuatro.jpg" class="small-img">
+
+</div>
+
+<!-- PAGINA FINAL -->
+
+<div class="page" id="lastPage">
+
+<h2>Dengan penuh rasa sayang</h2>
+
+<p>
+
+Hari ini aku hanya ingin mengatakan terima kasih
+karena kamu ada dan menjadi bagian dari hidupku.
+
+Selamat Hari Perempuan, Mala.
+
+Dari jauh, tapi dengan penuh kasih dan ketulusan.
+Aku sangat menghargai persahabatanmu. 🤍
+
+</p>
+
+<div class="hearts" id="hearts"></div>
+
+</div>
+
+<div class="controls">
+<button id="prev">← Anterior</button>
+<button id="next">Siguiente →</button>
+</div>
+
+</div>
+
+<script>
+
+const pages=document.querySelectorAll('.page')
+const prev=document.getElementById('prev')
+const next=document.getElementById('next')
+const playButton=document.getElementById('playButton')
+const audio=document.getElementById('audio')
+const heartsContainer=document.getElementById('hearts')
+
+let current=0
+let musicStarted=false
+
+function updatePages(){
+
+pages.forEach((page,index)=>{
+page.classList.remove('active')
+
+if(index===current){
+page.classList.add('active')
+}
+})
+
+prev.disabled=current===0
+next.disabled=current===pages.length-1
+
+if(current===pages.length-1){
+launchHearts()
+}
+
+}
+
+function launchHearts(){
+
+heartsContainer.innerHTML=""
+
+for(let i=0;i<15;i++){
+
+let heart=document.createElement("span")
+heart.innerHTML="💖"
+
+heart.style.left=Math.random()*100+"%"
+heart.style.animationDelay=Math.random()*3+"s"
+
+heartsContainer.appendChild(heart)
+
+}
+
+}
+
+playButton.onclick=()=>{
+playButton.classList.toggle('spinning')
+}
+
+prev.onclick=()=>{
+if(current>0){
+current--
+updatePages()
+}
+}
+
+next.onclick=()=>{
+
+if(!musicStarted){
+audio.play().catch(()=>{})
+musicStarted=true
+}
+
+if(current<pages.length-1){
+current++
+updatePages()
+}
+
+}
+
+updatePages()
+
+window.addEventListener('beforeunload',()=>{
+audio.pause()
+audio.currentTime=0
+})
+
+</script>
+
+</body>
+</html>
